@@ -1,40 +1,38 @@
-## What is ipinfo ?
+# ipinfo / IP-Tracer
 
-ipinfo is used to track an ip address. ipinfo is developed for Termux and Linux based systems. you can easily retrieve ip address information using IP-Tracer. IP-Tracer use ip-api to track ip address.
+A legacy Termux/Linux IP-information utility with a PHP menu and command-line options for looking up the device's public IP or querying a supplied IP address.
 
-<p align="center">
-<img width="47%" src="src/Screenshot_2018-08-06-15-32-17-1.png"/>
-<img width="40%" src="src/Screenshot_2020-05-17-20-52-59-1.png"/>
-</p>
+## Main files
 
-## How to install ipinfo ?
+- .IP-Tracer.php — interactive PHP menu.
+- ip-tracer — Bash command dispatcher.
+- modules/ — lookup, menu, help, and uninstall scripts.
+- IP-Tracker.py — an older Python 2-era tracker script.
+- install — legacy installer.
 
-* `apt update`
+## Requirements
 
-* `apt install git -y`
+- Termux or a compatible Linux environment
+- PHP CLI
+- Bash
+- curl/wget and the utilities used by the selected module
 
-* `git clone https://github.com/dan998/ipinfo.git`
+The bundled Python script imports urllib2 and is Python 2 code; it will not run unchanged under current Python 3. The PHP installer also attempts to install the obsolete php5 package, so its setup procedure may fail on current distributions. Review and update the installer before running it.
 
-* `cd ipinfo`
+## Usage
 
-* `chmod +x install`
+After manually installing a compatible PHP CLI and reviewing the scripts:
 
-* `sh install` or `./install`
+~~~bash
+bash ip-tracer start
+~~~
 
+The command dispatcher also documents options for menu display and IP lookup. Check the script's built-in usage output for the current argument syntax.
 
-## How to use ipinfo
+## Privacy and responsible use
 
-* `trace -m` to track your own ip address.
+The scripts send IP addresses to external lookup services, including ip-api.com. IP geolocation is approximate, and the service receives the queried address. Avoid submitting private or sensitive IP information to public services. Only investigate networks and addresses you are authorized to assess.
 
-* `trace -t target-ip` to track other's ip address for example `ip-tracer -t 127.0.0.1`
+## Status
 
-* `trace` for more information.
-
-**OR**
-
-* `ip-tracer -m` to track your own ip address.
-
-* `ip-tracer -t target-ip` to track other's ip address for example `ip-tracer -t 127.0.0.1`
-
-* `ip-tracer` for more information.
-
+This is a legacy project with outdated installation assumptions and a Python 2 component. It needs maintenance and compatibility testing before being recommended for current Termux/Linux systems.
